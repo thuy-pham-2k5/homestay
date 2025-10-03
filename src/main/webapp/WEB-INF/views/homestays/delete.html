@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Xóa Homestay</title>
+</head>
+<body>
+<h2>Xóa Homestay</h2>
+<p>Bạn có chắc chắn muốn xóa homestay này?</p>
+<form th:action="@{/homestays/delete/{id}(id=${id})}" method="post">
+    <button type="submit">Xóa</button>
+    <button><a th:href="@{/homestays}">Thoát</a></button>
+</form>
+</body>
+</html>

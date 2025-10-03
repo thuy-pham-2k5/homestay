@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Homestay</title>
+</head>
+<body>
+<h2>Danh sách Homestay</h2>
+
+<form th:action="@{/homestays}" method="get">
+    <label>Thành phố:</label>
+    <select name="cityId" onchange="this.form.submit()">
+        <option value="">-- Tất cả --</option>
+        <option th:each="city : ${cities}"
+                th:value="${city.id}"
+                th:text="${city.name}"
+                th:selected="${city.id == selectedCityId}"></option>
+    </select>
+</form>
+
+<button><a th:href="@{/homestays/create}" style="text-decoration: none;">Thêm Homestay</a></button>
+
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Tên</th>
+        <th>Thành phố</th>
+        <th>Giá</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="h, stat : ${homestays}" th:object="${h}">
+        <td th:text="*{id}"></td>
+        <td th:text="*{name}"></td>
+        <td th:text="*{city.name}"></td>
+        <td><span th:text="*{price}"></span>$</td>
+        <td>
+            <button><a th:href="@{/homestays/edit/{id}(id=*{id})}" style="text-decoration: none;">Sửa</a></button>
+            <button><a th:href="@{/homestays/edit/{id}(id=*{id})}" style="text-decoration: none;">Xóa</a></button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

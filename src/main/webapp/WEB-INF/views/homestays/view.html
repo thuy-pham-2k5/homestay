@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Homestay Detail</title>
+</head>
+<body>
+<h1>Chi tiết Homestay</h1>
+<button><a th:href="@{/homestays}">Danh sách homestay</a></button>
+
+<p><strong>ID:</strong> <span th:text="${homestay.id}"></span></p>
+<p><strong>Tên:</strong> <span th:text="${homestay.name}"></span></p>
+<p><strong>Địa chỉ:</strong> <span th:text="${homestay.address}"></span></p>
+<p><strong>Mô tả:</strong> <span th:text="${homestay.description}"></span></p>
+<p><strong>Thành phố:</strong> <span th:text="${homestay.city.name}"></span></p>
+
+<button><a th:href="@{/homestays/edit/{id}(id=${homestay.id})}">Chỉnh sửa</a></button>
+<button><a th:href="@{/homestays/delete/{id}(id=${homestay.id})}">Xóa</a></button>
+</body>
+</html>
